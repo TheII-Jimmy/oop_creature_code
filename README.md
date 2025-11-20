@@ -37,5 +37,3 @@ Everything you need is included. From the project folder run:
 ```
 python creature_simulation.py
 ```
-
-The script runs built-in demo tests and prints results for Creature, FlyingCreature, SwimmingCreature, and FireCreature to the terminal.
