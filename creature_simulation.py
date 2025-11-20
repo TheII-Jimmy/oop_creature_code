@@ -68,6 +68,33 @@ class SwimmingCreature(Creature):
 			target.hp = 0
 		print(f"{target.name} HP is now {target.hp}")
 
+# ===============================
+# FireCreature Branch
+# ===============================
+
+class FireCreature(Creature):
+	def __init__(self, name, hp, attack_power):
+		super().__init__(name, hp, attack_power)
+		self.fire_level = 0
+
+	def emit_fire(self, new_fire_level):
+		self.fire_level = new_fire_level
+		print(f"{self.name} new fire level is {self.fire_level} lv.")
+
+	def attack(self, target):
+		if not self.is_alive():
+			print(f"{self.name} cannot attack because it is defeated.")
+			return
+
+		print(f"{self.name} attacks using fire breath at level {self.fire_level}!")
+		damage = self.attack_power + self.fire_level
+		print(f"It burnt {target.name} for {damage} damage!")
+		target.hp -= damage
+		if target.hp < 0:
+			target.hp = 0
+		print(f"{target.name} HP is now {target.hp}")
+
+
 if __name__ == "__main__":
 	print("=== Creature Class Tests ===\n")
 
@@ -143,3 +170,15 @@ if __name__ == "__main__":
 	print()
 	print("=== Tests Completed ===")
 	print()
+
+	print(f"== FireCreature Tests ===\n")
+	charizard = FireCreature("Charizard", 80, 10)
+	charizard.emit_fire(80)
+	print(f"Fire Level should be 80 → Actual: {charizard.fire_level}")
+
+	dummy = Creature("Practice Dummy", 40, 0)
+	charizard.attack(dummy)
+	print(f"Dummy HP should be 0 → Actual: {dummy.hp}")
+	dummy.attack(charizard)
+	print()
+	print("=== Tests Completed ===")
